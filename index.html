@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>With You Forever</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #0d1b2a 0%, #000814 100%);
+            color: #e0e1dd;
+            font-family: 'Segoe UI', 'Pyidaungsu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ညင်သာစွာ ကျဆင်းနေသော အလင်းစက်လေးများ */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            from { transform: translateY(-10vh); }
+            to { transform: translateY(110vh); }
+        }
+
+        .content-wrapper {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        .fade-in-text {
+            display: none;
+            font-size: 1.3rem;
+            font-weight: 300;
+            line-height: 2;
+            letter-spacing: 1.5px;
+            opacity: 0;
+            animation: fadeInOut 6s ease-in-out forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; filter: blur(10px); }
+            30% { opacity: 1; filter: blur(0); }
+            70% { opacity: 1; filter: blur(0); }
+            100% { opacity: 0; filter: blur(10px); }
+        }
+
+        .final-stay {
+            display: none;
+            animation: finalFade 4s ease-in forwards;
+        }
+
+        @keyframes finalFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #a2d2ff;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .deep-question {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <div class="fade-in-text" id="t1">ဒီကမ္ဘာပေါ်မှာ အေးချမ်းခြင်းဆိုတာ...</div>
+        <div class="fade-in-text" id="t2">ဘေဘီ့ရဲ့ ဘေးနားမှာ အတူတူရှိနေရတဲ့ အချိန်လေးတွေပါပဲ။</div>
+        <div class="fade-in-text" id="t3">ကိုကို ဘေဘီ့ကို အရမ်းမြတ်နိုးတယ်...</div>
+
+        <div class="final-stay" id="final">
+            <div class="quote-text">
+                "Even if I get the opportunities to shine with the stars, <br>
+                I would still choose to sit under the rain with you."
+            </div>
+            
+            <div class="deep-question">
+                ကိုကို့ရဲ့ အနာဂတ်မှာ ဘေဘီ အမြဲရှိနေပေးမလား?
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles creation
+        function createParticles() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = Math.random() * 2 + 'px';
+            p.style.height = p.style.width;
+            p.style.animationDuration = Math.random() * 6 + 6 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 12000);
+        }
+        setInterval(createParticles, 250);
+
+        // Sequence control
+        const texts = ['t1', 't2', 't3'];
+        let delay = 0;
+
+        texts.forEach((id, index) => {
+            setTimeout(() => {
+                document.getElementById(id).style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById(id).style.display = 'none';
+                    if (index === texts.length - 1) {
+                        document.getElementById('final').style.display = 'block';
+                    }
+                }, 6000);
+            }, delay);
+            delay += 6500;
+        });
+    </script>
+</body>
+</html>
